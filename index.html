@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://image.tmdb.org; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b0f12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6f7" media="(prefers-color-scheme: light)">
+  <title>Seen</title>
+  <meta name="description" content="Shared from Seen — track the movies and shows you watch. | شارك وتابع الأفلام والمسلسلات مع Seen">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Seen">
+  <meta property="og:title" content="Seen — shared with you">
+  <meta property="og:description" content="Track the movies and shows you watch. Open this link in the Seen app. | تابع الأفلام والمسلسلات التي تشاهدها.">
+  <meta property="og:url" content="https://share.seenappsa.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Seen — shared with you">
+  <meta name="twitter:description" content="Track the movies and shows you watch. Open this link in the Seen app.">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>Seen</span></div>
+    <button type="button" class="lang" id="lang-toggle">العربية</button>
+  </header>
+
+  <main class="card" aria-live="polite">
+    <div class="poster" id="poster" hidden>
+      <img id="poster-img" alt="" referrerpolicy="no-referrer" decoding="async">
+      <span class="poster-glyph" aria-hidden="true">S</span>
+    </div>
+    <p class="kind" id="kind" hidden></p>
+    <h1 id="title">Seen</h1>
+    <p class="sub" id="sub" hidden></p>
+    <p class="lead" id="lead">Track the movies and shows you watch, and share them with friends.</p>
+
+    <a class="btn btn-primary" id="open" href="#" hidden>Open in Seen</a>
+    <button type="button" class="btn btn-secondary" id="store" disabled aria-disabled="true">App Store — Coming soon</button>
+
+    <p class="hint" id="inapp-hint" hidden></p>
+    <p class="note" id="note">Don’t have Seen yet? It’s coming soon to the App Store.</p>
+    <noscript><p class="note">Enable JavaScript to open this link in Seen.</p></noscript>
+  </main>
+
+  <footer class="foot">
+    <p>Seen · Images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+</body>
+</html>

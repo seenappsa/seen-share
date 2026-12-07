@@ -1,0 +1,203 @@
+:root {
+  --bg: #0b0f12;
+  --card: #141a1f;
+  --text: #f2f5f7;
+  --muted: #9aa7b1;
+  --line: #232c33;
+  --accent: #2ec4b6;
+  --accent-text: #04201d;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  color-scheme: dark light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f6f7;
+    --card: #ffffff;
+    --text: #0e1418;
+    --muted: #5b6871;
+    --line: #e1e6e9;
+    --accent: #13958a;
+    --accent-text: #ffffff;
+    --shadow: 0 10px 30px rgba(14, 20, 24, 0.08);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Arabic", "Geeza Pro", "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+
+[hidden] { display: none !important; }
+
+.top {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--accent-text);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.lang {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  text-align: center;
+}
+
+.poster {
+  width: 140px;
+  aspect-ratio: 2 / 3;
+  margin: 0 auto 20px;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%),
+    var(--bg);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.poster.has-img img { display: block; }
+.poster.has-img .poster-glyph { display: none; }
+
+.poster-glyph {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.kind {
+  display: inline-block;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+html[dir="rtl"] .kind { letter-spacing: 0; text-transform: none; font-size: 13px; }
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.sub { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+
+.lead { margin: 8px 0 24px; color: var(--muted); font-size: 15px; }
+
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+}
+
+.btn + .btn { margin-block-start: 12px; }
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-primary:active { filter: brightness(0.92); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.note { margin: 18px 0 0; color: var(--muted); font-size: 13px; }
+
+.foot {
+  margin-block-start: auto;
+  padding-block-start: 28px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.foot a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

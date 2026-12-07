@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BC8U9LGHUT.com.aldohaiyan.seen"],
+        "components": [
+          { "/": "/movie/*", "comment": "Movie share links" },
+          { "/": "/tv/*", "comment": "TV show and episode share links" },
+          { "/": "/person/*", "comment": "Person share links" },
+          { "/": "/u/*", "comment": "Profile share links" }
+        ]
+      }
+    ]
+  }
+}
