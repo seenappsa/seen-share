@@ -5,31 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://image.tmdb.org; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#0b0f12" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f4f6f7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
   <title>Seen</title>
-  <meta name="description" content="Shared from Seen — track the movies and shows you watch. | شارك وتابع الأفلام والمسلسلات مع Seen">
+  <meta name="description" content="Shared from Seen — track the movies and shows you watch. | تمت المشاركة من Seen — تابع الأفلام والمسلسلات التي تشاهدها.">
+
+  <!-- Link previews (WhatsApp, X, iMessage, Telegram). Static host: same branded card for every link. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Seen">
-  <meta property="og:title" content="Seen — shared with you">
-  <meta property="og:description" content="Track the movies and shows you watch. Open this link in the Seen app. | تابع الأفلام والمسلسلات التي تشاهدها.">
+  <meta property="og:title" content="Seen — shared with you | تمت المشاركة معك من Seen">
+  <meta property="og:description" content="Open this in the Seen app to track movies and shows. | افتحه في تطبيق Seen وتابع الأفلام والمسلسلات.">
   <meta property="og:url" content="https://share.seenappsa.com/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Seen — shared with you">
-  <meta name="twitter:description" content="Track the movies and shows you watch. Open this link in the Seen app.">
+  <meta property="og:image" content="https://share.seenappsa.com/og-image.png">
+  <meta property="og:image:secure_url" content="https://share.seenappsa.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Seen — track the movies and shows you watch">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_SA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Seen — shared with you | تمت المشاركة معك من Seen">
+  <meta name="twitter:description" content="Open this in the Seen app to track movies and shows. | افتحه في تطبيق Seen وتابع الأفلام والمسلسلات.">
+  <meta name="twitter:image" content="https://share.seenappsa.com/og-image.png">
+  <meta name="twitter:image:alt" content="Seen — track the movies and shows you watch">
+
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="top">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">S</span><span>Seen</span></div>
-    <button type="button" class="lang" id="lang-toggle">العربية</button>
+    <div class="brand">
+      <img class="brand-icon" src="/icon-180.png" width="36" height="36" alt="" aria-hidden="true">
+      <span>Seen</span>
+    </div>
+    <button type="button" class="lang" id="lang-toggle" lang="ar">العربية</button>
   </header>
 
   <main class="card" aria-live="polite">
-    <div class="poster" id="poster" hidden>
+    <div class="poster" id="poster">
       <img id="poster-img" alt="" referrerpolicy="no-referrer" decoding="async">
-      <span class="poster-glyph" aria-hidden="true">S</span>
+      <img class="poster-glyph" src="/icon-180.png" width="96" height="96" alt="" aria-hidden="true">
     </div>
     <p class="kind" id="kind" hidden></p>
     <h1 id="title">Seen</h1>
@@ -37,15 +55,19 @@
     <p class="lead" id="lead">Track the movies and shows you watch, and share them with friends.</p>
 
     <a class="btn btn-primary" id="open" href="#" hidden>Open in Seen</a>
-    <button type="button" class="btn btn-secondary" id="store" disabled aria-disabled="true">App Store — Coming soon</button>
+
+    <!-- App Store button. APP_STORE_ID lives in app.js (currently 6760275483, the id already used
+         by the app). While APP_STORE_LIVE is false the button is shown disabled as "coming soon". -->
+    <a class="btn btn-secondary" id="store" role="button" aria-disabled="true">Coming soon on the App Store</a>
 
     <p class="hint" id="inapp-hint" hidden></p>
-    <p class="note" id="note">Don’t have Seen yet? It’s coming soon to the App Store.</p>
-    <noscript><p class="note">Enable JavaScript to open this link in Seen.</p></noscript>
+    <p class="note" id="note">Don't have Seen yet? It's coming soon to the App Store.</p>
+    <noscript><p class="note">Turn on JavaScript to open this link in Seen. · فعّل JavaScript لفتح هذا الرابط في Seen.</p></noscript>
   </main>
 
   <footer class="foot">
-    <p>Seen · Images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <p>Seen · <a id="privacy" href="https://seenappsa.github.io/seen-sketches/legal/privacy.html" rel="noopener">Privacy</a> · <a id="support" href="mailto:support@seenappsa.com">Support</a></p>
+    <p id="tmdb">Images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </footer>
 </body>
 </html>
