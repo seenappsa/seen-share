@@ -6,7 +6,7 @@
   // App Store numeric id. 6760275483 is the id already referenced by the app
   // (SeenURL.appStore). Set APP_STORE_LIVE = true once Seen is published.
   var APP_STORE_ID = '6760275483';
-  var APP_STORE_LIVE = false;
+  var APP_STORE_LIVE = true;
   /* ----------------------------------------------------------------------- */
 
   var RE_ID = /^[0-9]{1,10}$/;
